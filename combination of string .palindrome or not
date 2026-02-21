@@ -1,0 +1,38 @@
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+    static List<String>list=new ArrayList<>();
+    static List<List<String>> res=new ArrayList<>();
+	public static void main (String[] args) throws java.lang.Exception
+	{
+	    Scanner sc=new Scanner(System.in);
+	    String s=sc.next();
+	    backtrack(0,s);
+	    System.out.print(res);
+		
+	}
+	public static void backtrack(int start,String s){
+	    if(start == s.length()) {
+	        res.add(new ArrayList<>(list));
+	        return;
+	    }
+	    for(int end = start;end<s.length();end++){
+	        if(ispalindrome(start,end,s)){
+	            list.add(s.substring(start,end+1));
+	            backtrack(end+1,s);
+	            list.remove(list.size()-1);
+	        }
+	    }
+	}
+	public static boolean ispalindrome(int l,int r,String s){
+	    while(l<r){
+	        if(s.charAt(l)!=s.charAt(r)) return false;
+	        l++;
+	        r--;
+	    }
+	    return true;
+	}
+}
